@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#414844",
+                    "on-tertiary-container": "#a1a4c3",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#ffb702",
+                    "on-primary-fixed": "#002114",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#3f6653",
+                    "surface-dim": "#d9dadb",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed": "#ffdea9",
+                    "primary-container": "#1b4332",
+                    "on-primary-container": "#86af99",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-container": "#6b4b00",
+                    "secondary-fixed-dim": "#ffba27",
+                    "primary-fixed": "#c1ecd4",
+                    "inverse-primary": "#a5d0b9",
+                    "tertiary-fixed": "#dee0ff",
+                    "on-secondary-fixed": "#271900",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c1c8c2",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-fixed": "#161a32",
+                    "outline": "#717973",
+                    "tertiary": "#20243d",
+                    "on-tertiary-fixed-variant": "#414560",
+                    "secondary": "#7d5800",
+                    "background": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "surface-variant": "#e1e3e4",
+                    "primary": "#012d1d",
+                    "tertiary-fixed-dim": "#c1c4e5",
+                    "on-background": "#191c1d",
+                    "primary-fixed-dim": "#a5d0b9",
+                    "on-secondary-fixed-variant": "#5e4100",
+                    "tertiary-container": "#363a54",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed-variant": "#274e3d",
+                    "surface-bright": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "max-width": "1200px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "xl": "80px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "margin": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>.crushed-paper {
+    background-color: #f8f9fa;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDKtKS7HIeWxm5IAWO9_ylyfHX19pT1H2r84xRgNEmfjfRYgl4_bW_neHoU3YkvEji_Mgn951vNzYwBSsfWtLwdzSjBhzl88q8FnlSRgbeLlT4GVfcqyQLTUNDzox92lA-RzPITxaVr0x_eHLOM4bX7o6Z7Fcqs1dQIjU85HSk-0V6yjaL5qyzx3jyuuQgZi4OSxoRiajK4Q5bAEEBnLlRrVSvhd_NPkUfpWhTT0TXjsO1LG8PTsQ0FT4Y29L-xlZlkrh0hEpENH0E)
+    }
+.glass-card {
+    background: rgba(248, 249, 250, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(74, 78, 105, 0.1);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8)
+    }
+.sunken-input {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05)
+    }
+.pine-pulse:hover {
+    box-shadow: 0 0 25px rgba(1, 45, 29, 0.2);
+    border-color: #3f6653
+    }</style>
+</head>
+<body class="crushed-paper font-body-md text-on-surface min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-8 bg-emerald-900 dark:bg-slate-950 h-screen w-64 border-r border-emerald-800 shadow-2xl z-[60]">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-amber-400 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-emerald-900" style="font-variation-settings: 'FILL' 1;">landscape</span>
+</div>
+<div>
+<h1 class="text-emerald-50 font-black font-headline-md tracking-tight leading-none">Pinegrove</h1>
+<p class="text-emerald-100/60 text-[10px] uppercase tracking-widest">Academic Altitude</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 hover:translate-x-1 transition-transform duration-300 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-emerald-800 text-amber-400 rounded-lg mx-2 hover:translate-x-1 transition-transform duration-300 font-plus-jakarta-sans text-sm font-medium shadow-[0_0_15px_rgba(251,191,36,0.3)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+                Ingest
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 hover:translate-x-1 transition-transform duration-300 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+                Generate
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 hover:translate-x-1 transition-transform duration-300 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">database</span>
+                Question Bank
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 hover:translate-x-1 transition-transform duration-300 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full py-3 bg-amber-400 text-emerald-900 font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-amber-300 transition-colors shadow-lg">
+<span class="material-symbols-outlined">add_circle</span>
+                New Generation
+            </button>
+</div>
+</aside>
+<main class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-white/60 backdrop-blur-xl border-b border-emerald-900/10 shadow-sm font-plus-jakarta-sans antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-emerald-900">Pinegrove QA</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-emerald-900/60 hover:text-emerald-700 transition-colors" href="#">Dashboard</a>
+<a class="text-emerald-900 dark:text-emerald-50 border-b-2 border-amber-400 pb-1" href="#">Question Bank</a>
+<a class="text-emerald-900/60 hover:text-emerald-700 transition-colors" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search resources..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-on-surface-variant text-sm">search</span>
+</div>
+<button class="p-2 text-emerald-900/60 hover:text-emerald-700 transition-all scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-emerald-900/60 hover:text-emerald-700 transition-all scale-95 duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 flex-1 max-w-[1200px] mx-auto w-full">
+<div class="mb-12">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-2">Ingest Materials</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Elevate your academic content. Upload your textbooks, lectures, or research papers to generate high-fidelity examination questions.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Upload Zone -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<div class="glass-card rounded-3xl p-10 flex flex-col items-center justify-center border-2 border-dashed border-primary/20 pine-pulse transition-all cursor-pointer group relative overflow-hidden min-h-[400px]">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="faint background of Himalayan mountain peaks covered in snow with a soft ethereal mist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9oaHOANQjvssiWSbki_fTQarIXv1qIX7AUYNA-lie_VkuaBpqzY-kUWoUxibs6N_daw5dzR5Y6m1UP5mgCPQNlXh_PsA7_ZkRUXIZdhdJCGhawzQFxAilTMLC9cD1NbXgPeKUGEmcurfqozSBWwRgmlPlfceZvomZAA65ahI7k9n9cF1N8_dV7lgOgYU8HrvBJf9_22oaLZG2jHzDr3lh9noiC9J6zOIYSJ5LIg07UHc0_NNlP0GvbtkhaorhlMC9Tcmf1et4OCY"/>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-24 h-24 mb-6 rounded-full bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 shadow-xl">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-2">Drop Academic Materials</h3>
+<p class="text-body-md text-on-surface-variant mb-8">Support for PDF, DOCX, and TXT (Max 50MB per file)</p>
+<div class="flex gap-4">
+<button class="px-8 py-3 bg-primary text-on-primary font-bold rounded-xl shadow-lg hover:translate-y-[-2px] transition-all">Browse Files</button>
+<button class="px-8 py-3 border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary/5 transition-all">Connect Drive</button>
+</div>
+</div>
+</div>
+<!-- Processing Preview (Asymmetric Pattern) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+<div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">auto_stories</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-sm text-primary">Quantum_Mechanics_v3.pdf</h4>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full w-3/4 rounded-full"></div>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1 block">75% • Scanning for key concepts...</span>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-6 flex items-center gap-4 opacity-60">
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">history_edu</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-sm text-on-surface">Organic_Chem_Lab.docx</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Pending in queue</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Settings Sidebar -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="glass-card rounded-3xl p-6 space-y-6">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-secondary">tune</span>
+                            Parameters
+                        </h3>
+<!-- Subject Selection -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant">Academic Subject</label>
+<select class="w-full bg-white border-none rounded-xl py-3 px-4 sunken-input focus:ring-2 focus:ring-primary text-primary font-medium">
+<option>Select Subject</option>
+<option>Advanced Physics</option>
+<option>Inorganic Chemistry</option>
+<option>Theoretical Mathematics</option>
+<option>Classical Literature</option>
+<option>Geopolitics</option>
+</select>
+</div>
+<!-- Grade Level Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg text-on-surface-variant">Grade Level</label>
+<span class="px-3 py-1 bg-primary text-on-primary rounded-full text-xs font-bold">Grade 11</span>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" max="12" min="1" type="range" value="11"/>
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant">
+<span>GRADE 1</span>
+<span>GRADE 12</span>
+</div>
+</div>
+<!-- 3D Animation Placeholder -->
+<div class="relative w-full aspect-square bg-emerald-950 rounded-2xl overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-900 to-black opacity-80"></div>
+<img class="w-full h-full object-cover mix-blend-overlay" data-alt="highly stylized 3D render of an ancient leather bound book being scanned by glowing golden laser lines in a dark mountain observatory" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkmA9BZi_bHViJ37YPjkchxCzZVPfKT_HVErBShih4tohNJn4u40c4E-vjYv5RWi_Y0MWkcUg_P4K432p_aNTqoeV6QPWs_BfHzlnqzooxalAAu8G9_CexpMUS46kOFEvufimkOse7syw1EwhtFVd8kP6VPPCwGJFnlu0ztsC3Oq-YN4K6hxCO14gv_aVObXYdMsnMhoCFtcgYbQ1mZuEtoskfw6rNXuX-Y65lu3TGKf62qWhd7gDSrgPAPXxNI1RBGpKoMImuATs"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+<div class="w-16 h-16 border-4 border-amber-400/30 border-t-amber-400 rounded-full animate-spin mb-4"></div>
+<span class="text-amber-400 font-bold tracking-widest text-xs uppercase">Processing Neural Links</span>
+<p class="text-white/60 text-[10px] mt-2">Our AI is currently mapping concepts across 428 Himalayan data nodes.</p>
+</div>
+</div>
+<button class="w-full py-4 bg-secondary text-on-secondary font-bold rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                            Initialize Generation
+                        </button>
+</div>
+<!-- Progress/Path Card -->
+<div class="glass-card rounded-3xl p-6">
+<h4 class="font-label-lg text-label-lg text-primary mb-4">Mountain Path Progress</h4>
+<div class="flex items-center w-full">
+<div class="flex flex-col items-center flex-1">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">forest</span>
+</div>
+<span class="text-[9px] mt-2 font-bold text-secondary uppercase">Ingest</span>
+</div>
+<div class="h-[2px] flex-1 bg-secondary mx-[-4px]"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant border-2 border-primary/10">
+<span class="material-symbols-outlined text-sm">shield</span>
+</div>
+<span class="text-[9px] mt-2 font-bold text-on-surface-variant uppercase">Validate</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container mx-[-4px]"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant border-2 border-primary/10">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+</div>
+<span class="text-[9px] mt-2 font-bold text-on-surface-variant uppercase">Generate</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 px-12 flex flex-col md:flex-row justify-between items-center bg-emerald-950 text-emerald-50 border-t border-emerald-800/50 font-plus-jakarta-sans text-xs uppercase tracking-widest mt-auto">
+<div class="opacity-80 hover:opacity-100 transition-opacity mb-4 md:mb-0 text-emerald-500">
+                © 2024 Pinegrove Academic Systems. Established in the Himalayas.
+            </div>
+<div class="flex gap-8">
+<a class="text-emerald-500 hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-emerald-500 hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Institutional Terms</a>
+<a class="text-emerald-500 hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Contact Warden</a>
+</div>
+</footer>
+</main>
+</body></html>

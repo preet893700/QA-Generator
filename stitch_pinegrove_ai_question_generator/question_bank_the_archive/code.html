@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Question Bank - Pinegrove QA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#414844",
+                        "on-tertiary-container": "#a1a4c3",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#ffb702",
+                        "on-primary-fixed": "#002114",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#3f6653",
+                        "surface-dim": "#d9dadb",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed": "#ffdea9",
+                        "primary-container": "#1b4332",
+                        "on-primary-container": "#86af99",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-container": "#6b4b00",
+                        "secondary-fixed-dim": "#ffba27",
+                        "primary-fixed": "#c1ecd4",
+                        "inverse-primary": "#a5d0b9",
+                        "tertiary-fixed": "#dee0ff",
+                        "on-secondary-fixed": "#271900",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c1c8c2",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed": "#161a32",
+                        "outline": "#717973",
+                        "tertiary": "#20243d",
+                        "on-tertiary-fixed-variant": "#414560",
+                        "secondary": "#7d5800",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "surface-variant": "#e1e3e4",
+                        "primary": "#012d1d",
+                        "tertiary-fixed-dim": "#c1c4e5",
+                        "on-background": "#191c1d",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "on-secondary-fixed-variant": "#5e4100",
+                        "tertiary-container": "#363a54",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "surface-bright": "#f8f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1200px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: middle
+    }
+.paper-texture {
+    background-color: #f8f9fa;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA-6S2N7CSFeOBCFOMsPN5MN340Lio_HUzWST-1oxqO5FXN0Fyj51w6oCGZeaafHKvy_YjdWXYM3iltqCSlxadPILSh9aUSqL_gKwtKSkIRDo2tAsSwfpndlTxLVE-GO9OM1gAdFOsYax_sNkVHnQPy5q3GnaBU5Slxg0MqnbMPwe39xZud3XCaqjKOOXt70poPPGZvuoruJZvewLKUwf5Gafdt9taQGRLX_TxInIQA93EWpKLvz5XVGQZ0RUSxHXdGJjTvyZ7Im_s)
+    }
+.glass-card {
+    background: rgba(248, 249, 250, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(113, 121, 115, 0.1)
+    }
+.inner-glow {
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8)
+    }</style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-white/60 dark:bg-emerald-950/40 backdrop-blur-xl font-plus-jakarta-sans antialiased shadow-sm border-b border-emerald-900/10">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tight text-emerald-900 dark:text-emerald-50">Pinegrove QA</h1>
+<nav class="hidden md:flex gap-6">
+<a class="text-emerald-900/60 dark:text-emerald-50/60 hover:text-emerald-700 dark:hover:text-amber-200 transition-colors" href="#">Dashboard</a>
+<a class="text-emerald-900 dark:text-emerald-50 border-b-2 border-amber-400 pb-1 hover:text-emerald-700 dark:hover:text-amber-200 transition-colors" href="#">Question Bank</a>
+<a class="text-emerald-900/60 dark:text-emerald-50/60 hover:text-emerald-700 dark:hover:text-amber-200 transition-colors" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search questions..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1.5 text-on-surface-variant text-sm">search</span>
+</div>
+<button class="text-emerald-900 dark:text-emerald-50 hover:scale-95 duration-200 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-emerald-900 dark:text-emerald-50 hover:scale-95 duration-200 transition-transform">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-8 bg-emerald-900 dark:bg-slate-950 h-screen w-64 border-r border-emerald-800 shadow-2xl z-40 hidden md:flex">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-amber-400 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-emerald-900" style="font-variation-settings: 'FILL' 1;">landscape</span>
+</div>
+<div>
+<p class="text-emerald-50 font-black tracking-tight leading-none">Pinegrove Academy</p>
+<p class="text-emerald-100/50 text-[10px] uppercase tracking-widest mt-1">Academic Altitude</p>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 rounded-lg transition-transform duration-300 hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 rounded-lg transition-transform duration-300 hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Ingest</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 rounded-lg transition-transform duration-300 hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span>Generate</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-emerald-800 text-amber-400 rounded-lg mx-2 transition-transform duration-300 hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium shadow-[0_0_15px_rgba(251,191,36,0.3)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">database</span>
+<span>Question Bank</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-100/70 hover:bg-emerald-800/50 rounded-lg transition-transform duration-300 hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full py-3 bg-amber-400 text-emerald-900 font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-amber-300 transition-colors shadow-lg active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+<span>New Generation</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 paper-texture min-h-screen">
+<div class="max-w-[1200px] mx-auto p-md lg:p-lg">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-primary">Question Bank</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Curate your institutional assessment from our high-altitude knowledge base.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-surface-container-lowest text-primary border border-outline-variant px-6 py-2.5 rounded-xl font-label-lg hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined">print</span>
+<span>Export PDF</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-xl font-label-lg hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">library_add</span>
+<span>Add to Exam Paper</span>
+</button>
+</div>
+</div>
+<!-- Advanced Filters -->
+<section class="glass-card inner-glow rounded-xl p-6 mb-gutter grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Subject</label>
+<select class="bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary font-body-md py-2 px-3">
+<option>All Disciplines</option>
+<option>Advanced Mathematics</option>
+<option>Classical Literature</option>
+<option>Alpine Biology</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Difficulty</label>
+<select class="bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary font-body-md py-2 px-3">
+<option>All Levels</option>
+<option>Foundational</option>
+<option>Intermediate</option>
+<option>Expert</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-on-surface-variant uppercase tracking-wider">Status</label>
+<select class="bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary font-body-md py-2 px-3">
+<option>All Status</option>
+<option>Verified</option>
+<option>Draft</option>
+<option>Under Review</option>
+</select>
+</div>
+<div class="flex items-end h-full">
+<button class="w-full bg-secondary text-on-secondary py-2.5 rounded-lg font-label-lg flex items-center justify-center gap-2 hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+<span>Apply Filters</span>
+</button>
+</div>
+</section>
+<!-- Data Table Container -->
+<div class="glass-card inner-glow rounded-xl overflow-hidden border border-emerald-900/5">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="bg-emerald-900/5 border-b border-emerald-900/10">
+<th class="p-4 w-12">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="p-4 font-label-lg text-on-surface-variant">Question ID</th>
+<th class="p-4 font-label-lg text-on-surface-variant">Question Content</th>
+<th class="p-4 font-label-lg text-on-surface-variant">Subject</th>
+<th class="p-4 font-label-lg text-on-surface-variant text-center">Level</th>
+<th class="p-4 font-label-lg text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-emerald-900/5">
+<tr class="hover:bg-white/40 transition-colors">
+<td class="p-4">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-on-surface-variant">PG-QA-0982</td>
+<td class="p-4 font-body-md max-w-md">
+<span class="font-bold block mb-1">Thermodynamics in High Altitude</span>
+                                    Analyze the impact of reduced atmospheric pressure on the boiling point of pure water...
+                                </td>
+<td class="p-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full uppercase tracking-tighter">Science</span>
+</td>
+<td class="p-4 text-center">
+<div class="flex justify-center">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant text-sm">star</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_note</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="p-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-on-surface-variant">PG-QA-1124</td>
+<td class="p-4 font-body-md max-w-md">
+<span class="font-bold block mb-1">Poetic Structures in the Romantics</span>
+                                    Compare and contrast the use of personification in Wordsworth’s mountain imagery...
+                                </td>
+<td class="p-4">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-xs font-semibold rounded-full uppercase tracking-tighter">Literature</span>
+</td>
+<td class="p-4 text-center">
+<div class="flex justify-center">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_note</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="p-4">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-on-surface-variant">PG-QA-0741</td>
+<td class="p-4 font-body-md max-w-md">
+<span class="font-bold block mb-1">Mountain Geo-politics</span>
+                                    Discuss the historical significance of trans-Himalayan trade routes in the 18th century...
+                                </td>
+<td class="p-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full uppercase tracking-tighter">History</span>
+</td>
+<td class="p-4 text-center">
+<div class="flex justify-center">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant text-sm">star</span>
+<span class="material-symbols-outlined text-outline-variant text-sm">star</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_note</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="p-4">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-on-surface-variant">PG-QA-2209</td>
+<td class="p-4 font-body-md max-w-md">
+<span class="font-bold block mb-1">Calculus of Trajectories</span>
+                                    Derive the equation for a projectile's path considering varying wind resistance...
+                                </td>
+<td class="p-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full uppercase tracking-tighter">Math</span>
+</td>
+<td class="p-4 text-center">
+<div class="flex justify-center">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_note</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="p-4 bg-white/40 flex items-center justify-between border-t border-emerald-900/10">
+<span class="text-label-sm text-on-surface-variant">Showing 1-4 of 1,240 questions</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors font-label-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors font-label-sm">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Featured Stats / Info Area (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-lg">
+<div class="glass-card p-6 rounded-xl border-l-4 border-amber-400">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+<h4 class="font-label-lg text-primary">Question Freshness</h4>
+</div>
+<p class="text-headline-md text-primary">84%</p>
+<p class="text-label-sm text-on-surface-variant">Updated in the last 30 days</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-emerald-700">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<h4 class="font-label-lg text-primary">Quality Score</h4>
+</div>
+<p class="text-headline-md text-primary">9.8/10</p>
+<p class="text-label-sm text-on-surface-variant">Based on warden reviews</p>
+</div>
+<div class="glass-card p-6 rounded-xl bg-primary text-on-primary overflow-hidden relative">
+<div class="relative z-10">
+<h4 class="font-label-lg mb-2">System Status</h4>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 bg-amber-400 rounded-full"></span>
+<p class="text-body-md font-bold">Paper Generator Online</p>
+</div>
+<p class="text-label-sm text-on-primary-container">Next sync in 4h 12m</p>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-emerald-800 text-[120px] opacity-40">print</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 px-12 flex flex-col md:flex-row justify-between items-center bg-emerald-950 dark:bg-black w-full border-t border-emerald-800 font-plus-jakarta-sans text-xs uppercase tracking-widest text-emerald-50">
+<div class="text-emerald-500 mb-4 md:mb-0">
+            © 2024 Pinegrove Academic Systems. Established in the Himalayas.
+        </div>
+<div class="flex gap-8">
+<a class="text-emerald-500 hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-emerald-500 hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Institutional Terms</a>
+<a class="text-emerald-500 hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Contact Warden</a>
+</div>
+</footer>
+<!-- Floating Action Button (Contextual for Home/Dashboard, Hidden here as per instructions for sub-pages) -->
+</body></html>

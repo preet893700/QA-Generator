@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pinegrove Intelligence Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(248, 249, 250, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(74, 78, 105, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(255, 183, 2, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(1, 45, 29, 0.05), transparent);
+        }
+        .mountain-mask {
+            mask-image: linear-gradient(to top, black 20%, transparent 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#414844",
+                      "on-tertiary-container": "#a1a4c3",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#ffb702",
+                      "on-primary-fixed": "#002114",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#3f6653",
+                      "surface-dim": "#d9dadb",
+                      "surface": "#f8f9fa",
+                      "secondary-fixed": "#ffdea9",
+                      "primary-container": "#1b4332",
+                      "on-primary-container": "#86af99",
+                      "surface-container-low": "#f3f4f5",
+                      "on-secondary-container": "#6b4b00",
+                      "secondary-fixed-dim": "#ffba27",
+                      "primary-fixed": "#c1ecd4",
+                      "inverse-primary": "#a5d0b9",
+                      "tertiary-fixed": "#dee0ff",
+                      "on-secondary-fixed": "#271900",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c1c8c2",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f0f1f2",
+                      "error": "#ba1a1a",
+                      "on-surface": "#191c1d",
+                      "on-tertiary-fixed": "#161a32",
+                      "outline": "#717973",
+                      "tertiary": "#20243d",
+                      "on-tertiary-fixed-variant": "#414560",
+                      "secondary": "#7d5800",
+                      "background": "#f8f9fa",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#edeeef",
+                      "surface-variant": "#e1e3e4",
+                      "primary": "#012d1d",
+                      "tertiary-fixed-dim": "#c1c4e5",
+                      "on-background": "#191c1d",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "on-secondary-fixed-variant": "#5e4100",
+                      "tertiary-container": "#363a54",
+                      "surface-container-high": "#e7e8e9",
+                      "on-primary-fixed-variant": "#274e3d",
+                      "surface-bright": "#f8f9fa"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "max-width": "1200px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "xl": "80px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "margin": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-sm": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-white/60 dark:bg-emerald-950/40 backdrop-blur-xl font-plus-jakarta-sans antialiased shadow-sm border-b border-emerald-900/10">
+<div class="text-xl font-bold tracking-tight text-emerald-900 dark:text-emerald-50">
+            Pinegrove QA
+        </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-emerald-900 dark:text-emerald-50 border-b-2 border-amber-400 pb-1 hover:text-emerald-700 dark:hover:text-amber-200 transition-colors" href="#">Dashboard</a>
+<a class="text-emerald-900/60 dark:text-emerald-50/60 hover:text-emerald-700 dark:hover:text-amber-200 transition-colors" href="#">Question Bank</a>
+<a class="text-emerald-900/60 dark:text-emerald-50/60 hover:text-emerald-700 dark:hover:text-amber-200 transition-colors" href="#">Support</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-1.5 text-sm focus:ring-2 focus:ring-primary w-48" placeholder="Search resources..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 scale-95 duration-200">notifications</button>
+<button class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 scale-95 duration-200">account_circle</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-[921px] flex items-center justify-center overflow-hidden hero-gradient">
+<!-- 3D Scene Mockup Container -->
+<div class="absolute inset-0 z-0">
+<div class="absolute bottom-0 w-full h-2/3 bg-cover mountain-mask opacity-40 mix-blend-multiply" data-alt="low poly 3d mountain landscape at dusk with pine trees and soft cinematic fog over high altitude peaks" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAFAP7eLs7ofqK4tbU0qXXmuRaRzWz1daYlNPUvPQ6PRkBpoRpUFZi_X19vJIny8NFg58d_Ri-wbqR9gSvrspAk3pwarkteaGHULtw5u4n8WN6RwFhKB6RVdOIVR-6FJ07rFqhve7MqJCHR59M335YmfWaHjDQtmHL8up3oVkpWpt7oym6zbwB4NlxzpSKJ2FfuLORjaZ_XLnbrpk8qeUnt63T1R5eEuTLgLRsDPzEQKHLZSarF-Oeojd1AYuAvDUkJKsKYwinviU')"></div>
+<!-- Decorative Pine Trees -->
+<div class="absolute bottom-10 left-10 text-primary-container opacity-20">
+<span class="material-symbols-outlined text-[120px]">park</span>
+</div>
+<div class="absolute top-20 right-20 text-secondary opacity-30 animate-pulse">
+<span class="material-symbols-outlined text-[180px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
+<div class="mb-8 p-4 bg-secondary-container rounded-full shadow-lg border-4 border-white/20 transform hover:rotate-12 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<p class="text-[10px] font-bold uppercase tracking-widest mt-1 text-on-secondary-container">Pinegrove A+</p>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-6">
+                Empowering Himachal's Educators with AI.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+                Generate high-quality, curriculum-aligned questions in seconds using Pinegrove's Intelligence Engine. Built for the academic altitude of elite learning institutions.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="glass-card px-10 py-4 rounded-xl font-headline-md text-primary flex items-center gap-3 group transition-all hover:translate-y-[-4px]">
+                    Enter Dashboard
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-headline-md flex items-center gap-3 transition-all hover:bg-primary-container shadow-xl">
+                    View Methodology
+                    <span class="material-symbols-outlined">school</span>
+</button>
+</div>
+</div>
+<!-- 3D Element Floating -->
+<div class="absolute bottom-20 right-10 md:right-40 animate-bounce transition-all duration-[3000ms]">
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center border-amber-400/30 border-2">
+<span class="material-symbols-outlined text-secondary text-4xl mb-2" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-bold text-primary">AI ENGINE ACTIVE</span>
+</div>
+</div>
+</header>
+<!-- Features Bento Grid -->
+<section class="py-xl px-margin max-w-max-width mx-auto">
+<div class="text-center mb-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Academic Rigor Meets Neural Intelligence</h2>
+<p class="font-body-md text-on-surface-variant mt-sm">State-of-the-art tools tailored for the Pinegrove curriculum</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Feature 1 -->
+<div class="md:col-span-8 glass-card p-md rounded-2xl overflow-hidden relative group hover:shadow-2xl transition-all hover:-translate-y-1">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">psychology</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Cognitive Question Synthesis</h3>
+<p class="font-body-md text-on-surface-variant max-w-md">Our engine analyzes learning outcomes to generate multi-modal questions ranging from recall to complex evaluation.</p>
+</div>
+<div class="absolute right-[-20px] bottom-[-20px] opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[200px]">neurology</span>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="md:col-span-4 bg-primary-container text-on-primary-container p-md rounded-2xl flex flex-col justify-between hover:shadow-xl transition-all">
+<div>
+<span class="material-symbols-outlined text-amber-400 text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">verified</span>
+<h3 class="font-headline-md text-headline-md text-on-primary mb-2">Curriculum Guardrails</h3>
+</div>
+<p class="font-body-md text-on-primary-container/80">Every question is cross-referenced with institutional standards automatically.</p>
+</div>
+<!-- Feature 3 -->
+<div class="md:col-span-4 glass-card p-md rounded-2xl flex flex-col items-center text-center hover:bg-secondary-fixed/20 transition-colors">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md mb-4">
+<span class="material-symbols-outlined text-secondary">translate</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-2">Multilingual Mastery</h3>
+<p class="font-body-md text-on-surface-variant">Support for Hindi, English, and regional dialects with native fluency.</p>
+</div>
+<!-- Feature 4 -->
+<div class="md:col-span-8 glass-card p-md rounded-2xl flex items-center gap-6 group">
+<img alt="Textbook analysis" class="w-48 h-32 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" data-alt="close up of an open academic textbook with a magnifying glass over the page in soft warm library lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVrJlGcG10yMUz3iDbl7fpOTr-ltQNVI1axxcrDU2EOUTI_U95xQC44xxqRH9ZV-L8cCY4nXYsVeGYUV8vLTiyf5TiLTxNEQYkUGyzDOav7bGEl_UvywDID6dJ2H3BUsFCBoHdE9v-3fFwlZMc7Pu05HR7dQcddHBiCCKU9yjJDYwEAEfPxfglXSXVEZ8vEw48dIknm_AYAjNdTAmE596A_acqrLctBVhiJkqy0-11gsV5FXcUsPcaMIO_JTiq4DrMmcoscTtwhc8"/>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Rapid Document Ingestion</h3>
+<p class="font-body-md text-on-surface-variant">Upload PDFs, scans, or handwritten notes to build your question bank instantly.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Timeline -->
+<section class="bg-surface-container py-xl">
+<div class="max-w-max-width mx-auto px-margin">
+<div class="flex flex-col md:flex-row items-center gap-xl">
+<div class="md:w-1/2">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-6">Ascending the Peak: The Journey</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Our generation process mimics the ascent of a mountain—disciplined, structured, and rewarding at the summit.</p>
+<div class="space-y-md">
+<!-- Step 1 -->
+<div class="flex gap-4 items-start relative pb-10">
+<div class="absolute left-6 top-12 bottom-0 w-0.5 bg-primary-container/20"></div>
+<div class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 z-10 shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Base Camp: Ingest</h4>
+<p class="font-body-md text-on-surface-variant">Upload your reference material—from 10th-grade biology to high-level philosophy.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-4 items-start relative pb-10">
+<div class="absolute left-6 top-12 bottom-0 w-0.5 bg-primary-container/20"></div>
+<div class="bg-secondary text-on-primary w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 z-10 shadow-lg">
+<span class="material-symbols-outlined">settings_suggest</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">The Ascent: Calibrate</h4>
+<p class="font-body-md text-on-surface-variant">Set difficulty levels, question types (MCQ, Long Answer), and Bloom's Taxonomy goals.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-4 items-start">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 z-10 shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mountain_flag</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">The Summit: Generate</h4>
+<p class="font-body-md text-on-surface-variant">Receive a curated set of high-altitude academic content ready for distribution.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 relative">
+<div class="glass-card p-4 rounded-3xl rotate-2 shadow-2xl relative z-10">
+<img alt="Student learning" class="rounded-2xl w-full h-[500px] object-cover" data-alt="a bright student focusing on a tablet screen in a high altitude pine forest classroom setting with warm natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5bnns_V0IfAZYlsixTufO7ibT2mRlYq4frOXEIFG4gCu160UVKThQ0kPP_xhkmjCUY_ngB1i3tBMs_crgwmMmM1Zx_b_VLcmPWK4IE4ZMnjT4IhOcGlxoaeWpXZBiS9iLYRVT98oXeqMPlVXmnURnBX5_K49hiH3qFeo4Y0hIqxXoJ5ykTjp64s_oT3jsvkpLkYIGIKn_TnFitDnbP8ik2z7kskpM4v7OwW7ddexo447SdjaiWJh4_8WdlCxUm-8qmm0f5spIJtI"/>
+<div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs -rotate-3 border border-emerald-900/10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+<span class="font-bold text-primary">Quality Verified</span>
+</div>
+<p class="text-xs text-on-surface-variant">"The Pinegrove Intelligence Engine has reduced our exam preparation time by 85% while increasing question diversity."</p>
+<p class="text-[10px] font-bold mt-2 uppercase text-secondary">Dean of Academics</p>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-400/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Side Navigation Bar (Mobile) - Rendered based on JSON shell rules -->
+<!-- Suppression Logic: Suppressed on main landing page to prioritize hero/canvas flow -->
+<!-- Call to Action -->
+<section class="py-xl text-center bg-primary text-on-primary">
+<div class="max-w-3xl mx-auto px-margin">
+<h2 class="font-headline-xl text-headline-xl mb-6">Ready to reach higher?</h2>
+<p class="font-body-lg text-body-lg mb-10 opacity-80">Join the vanguard of educators shaping the future of Himachali excellence.</p>
+<button class="bg-secondary-container text-on-secondary-container px-12 py-5 rounded-full font-headline-md hover:scale-105 transition-transform shadow-2xl">
+                Get Institutional Access
+            </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-8 px-12 flex flex-col md:flex-row justify-between items-center bg-emerald-950 dark:bg-black font-plus-jakarta-sans text-xs uppercase tracking-widest text-emerald-50 border-t border-emerald-800">
+<div class="opacity-80 hover:opacity-100 transition-opacity mb-4 md:mb-0">
+            © 2024 Pinegrove Academic Systems. Established in the Himalayas.
+        </div>
+<div class="flex gap-8">
+<a class="text-emerald-500 hover:text-white transition-opacity" href="#">Privacy Policy</a>
+<a class="text-emerald-500 hover:text-white transition-opacity" href="#">Institutional Terms</a>
+<a class="text-emerald-500 hover:text-white transition-opacity" href="#">Contact Warden</a>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-400"></div>
+<span class="text-emerald-500">System Status: Optimal</span>
+</div>
+</footer>
+</body></html>
